@@ -9,7 +9,7 @@ To see all debugging information just pass `DEBUG=shopify-server* npm start`. Yo
 
 ## Locally Environment
 
-You can use authbind to use port 443 locally:
+You need something linke authbind to use port 443 locally without root:
 
 ```bash
 # Install authbind in Debian/Ubuntu
@@ -21,9 +21,9 @@ sudo chown $USER /etc/authbind/byport/443
 sudo chmod 755 /etc/authbind/byport/443
 
 # Run simple node app
-authbind node server.js
+NODE_ENV=development authbind --deep npm start
 
 # Run node app with forever
-authbind --deep forever server.js
+NODE_ENV=development authbind --deep forever server.js
 ```
 

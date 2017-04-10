@@ -1,6 +1,11 @@
 Welcome to the shopify-server wiki!
 
-# Shopofy App Development
+# Shopify App Development
+
+## Debugging
+shopify-server along with many of the libraries it's built with support the **DEBUG** environment variable from [debug](https://github.com/visionmedia/debug) which provides simple conditional logging.
+
+To see all debugging information just pass `DEBUG=shopify-server* npm start`. You can also show specific debugging information using `DEBUG=shopify-server:auth,shopify-server:utilities,shopify-server:api'`.
 
 ## Locally Environment
 

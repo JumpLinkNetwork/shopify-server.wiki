@@ -43,7 +43,7 @@ REST API to test if the Shopify api is working
 REST API to get all available api definitions
 
 ### `/api/:appName/:shopName/:resource/:method`
-REST API for all supported api requests from [shopify-api-node](https://github.com/microapps/Shopify-api-node).
+REST API for all supported api requests from [shopify-api-node](https://github.com/microapps/Shopify-api-node).  
 Exmaple: `/api/my-app-name/my-shop-subdomain/shop/get?callback=?&json='{"params":{"fields":"name"}}'`
 
 # Shopify Auth

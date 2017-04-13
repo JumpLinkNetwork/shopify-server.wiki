@@ -28,6 +28,24 @@ app.use(shopifyServer.api.koa({
 app.listen(process.env.PORT || 8080);
 ```
 
+## Routes
+
+### `/api/legal-text-confirmation/:shopName/init/:firebaseIdToken`
+REST API to get Shopify Token from firebase, init the shopify api and set the token to session
+
+### `/api/legal-text-confirmation/:shopName/init/shopifytoken/:shopifyToken`
+REST API to init Shopify by passing the shopify token as url param and set the token to session
+
+### `/api/legal-text-confirmation/:shopName/test`
+REST API to test if the Shopify api is working
+
+### `/api/legal-text-confirmation/:shopName/definitions`
+REST API to get all available api definitions
+
+### `/api/legal-text-confirmation/:shopName/:resource/:method`
+REST API for all supported api requests from [shopify-api-node](https://github.com/microapps/Shopify-api-node).
+Exmaple: `/api/my-app-name/my-shop-subdomain/shop/get?callback=?&json='{"params":{"fields":"name"}}'`
+
 # Shopify Auth
 
 You can provide a Shopify authentication riutes with the auth middleware:
@@ -56,7 +74,11 @@ app.use(shopifyServer.auth.koa({
 
 app.listen(process.env.PORT || 8080);
 ``` 
+## Routes
 
+### `/redirect/:appName/:shopName`
+
+### `/shopify-callback/:appName`
 
 # Shopify App Development
 

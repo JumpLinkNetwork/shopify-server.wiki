@@ -30,19 +30,19 @@ app.listen(process.env.PORT || 8080);
 
 ## Routes
 
-### `/api/legal-text-confirmation/:shopName/init/:firebaseIdToken`
+### `/api/:appName/:shopName/init/:firebaseIdToken`
 REST API to get Shopify Token from firebase, init the shopify api and set the token to session
 
-### `/api/legal-text-confirmation/:shopName/init/shopifytoken/:shopifyToken`
+### `/api/:appName/:shopName/init/shopifytoken/:shopifyToken`
 REST API to init Shopify by passing the shopify token as url param and set the token to session
 
-### `/api/legal-text-confirmation/:shopName/test`
+### `/api/:appName/:shopName/test`
 REST API to test if the Shopify api is working
 
-### `/api/legal-text-confirmation/:shopName/definitions`
+### `/api/:appName/:shopName/definitions`
 REST API to get all available api definitions
 
-### `/api/legal-text-confirmation/:shopName/:resource/:method`
+### `/api/:appName/:shopName/:resource/:method`
 REST API for all supported api requests from [shopify-api-node](https://github.com/microapps/Shopify-api-node).
 Exmaple: `/api/my-app-name/my-shop-subdomain/shop/get?callback=?&json='{"params":{"fields":"name"}}'`
 

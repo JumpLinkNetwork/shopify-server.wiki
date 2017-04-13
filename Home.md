@@ -1,5 +1,61 @@
 Welcome to the shopify-server wiki!
 
+# Shopify API
+
+You can provide a full Shopify REST API with the api middleware:
+
+```node
+const Koa = require('koa');
+const session = require('koa-session');
+const shopifyServer = require('shopify-server');
+const app = new Koa();
+const config = require('./config.json');
+
+const firebaseApp = shopifyServer.utilities.initFirebase(config.app.handle, config.firebase['service-account'], config.firebase.databaseURL);
+app.keys = config.app.secrets;
+
+/**
+ * Use session
+ * @see https://github.com/koajs/session
+ */
+app.use(session(app))
+```
+
+# Shopify Auth
+
+You can provide a Shopify authentication riutes with the auth middleware:
+
+```node
+const Koa = require('koa');
+const session = require('koa-session');
+const shopifyServer = require('shopify-server');
+const app = new Koa();
+const config = require('./config.json');
+
+const firebaseApp = shopifyServer.utilities.initFirebase(config.app.handle, config.firebase['service-account'], config.firebase.databaseURL);
+app.keys = config.app.secrets;
+
+/**
+ * Use session
+ * @see https://github.com/koajs/session
+ */
+app.use(session(app))
+
+/**
+ * Use shopify auth middleware
+ */
+app.use(shopifyServer.auth.koa({
+  contextStorageKey: 'session',
+  appName: config.app.handle,
+  shopifyConfig: config.shopify,
+  firebaseWebAppConfig: config.firebase,
+  firebaseApp: firebaseApp,
+}, app));
+
+app.listen(process.env.PORT || 8080);
+``` 
+
+
 # Shopify App Development
 
 ## Debugging

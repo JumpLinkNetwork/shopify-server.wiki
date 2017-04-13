@@ -13,12 +13,19 @@ const config = require('./config.json');
 
 const firebaseApp = shopifyServer.utilities.initFirebase(config.app.handle, config.firebase['service-account'], config.firebase.databaseURL);
 app.keys = config.app.secrets;
+app.use(session(app))
 
 /**
- * Use session
- * @see https://github.com/koajs/session
+ * Use shopify rest api middleware
  */
-app.use(session(app))
+app.use(shopifyServer.api.koa({
+  contextStorageKey: 'session',
+  appName: config.app.handle,
+  shopifyConfig: config.shopify,
+  firebaseApp: firebaseApp,
+}, app));
+
+app.listen(process.env.PORT || 8080);
 ```
 
 # Shopify Auth
@@ -34,11 +41,6 @@ const config = require('./config.json');
 
 const firebaseApp = shopifyServer.utilities.initFirebase(config.app.handle, config.firebase['service-account'], config.firebase.databaseURL);
 app.keys = config.app.secrets;
-
-/**
- * Use session
- * @see https://github.com/koajs/session
- */
 app.use(session(app))
 
 /**

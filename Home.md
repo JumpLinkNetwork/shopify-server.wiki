@@ -90,7 +90,7 @@ You need node.js v7.8.0 or higher, we recommend to use [nvm](https://github.com/
 nvm install node
 ```
 
-## Locally Environment
+### Locally Environment
 
 You need something linke authbind to use port 443 locally without root:
 

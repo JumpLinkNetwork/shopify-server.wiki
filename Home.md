@@ -1,13 +1,5 @@
 Welcome to the shopify-server wiki!
 
-# Environment
-
-You need node.js v7.8.0 or higher, we recommend to use [nvm](https://github.com/creationix/nvm) for that. With nvm you can install the latest node.js version with
-
-```
-nvm install node
-```
-
 # Shopify API
 
 You can provide a full Shopify REST API with the api middleware:
@@ -90,10 +82,13 @@ app.listen(process.env.PORT || 8080);
 
 # Shopify App Development
 
-## Debugging
-shopify-server along with many of the libraries it's built with support the **DEBUG** environment variable from [debug](https://github.com/visionmedia/debug) which provides simple conditional logging.
+## Environment
 
-To see all debugging information just pass `DEBUG=shopify-server* npm start`. You can also show specific debugging information using `DEBUG=shopify-server:auth,shopify-server:utilities,shopify-server:api`.
+You need node.js v7.8.0 or higher, we recommend to use [nvm](https://github.com/creationix/nvm) for that. With nvm you can install the latest node.js version with
+
+```
+nvm install node
+```
 
 ## Locally Environment
 
@@ -114,4 +109,9 @@ NODE_ENV=development authbind --deep npm start
 # Run node app with forever
 NODE_ENV=development authbind --deep forever server.js
 ```
+
+## Debugging
+shopify-server along with many of the libraries it's built with support the **DEBUG** environment variable from [debug](https://github.com/visionmedia/debug) which provides simple conditional logging.
+
+To see all debugging information just pass `DEBUG=shopify-server* npm start`. You can also show specific debugging information using `DEBUG=shopify-server:auth,shopify-server:utilities,shopify-server:api`.
 

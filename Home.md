@@ -1,5 +1,13 @@
 Welcome to the shopify-server wiki!
 
+# Environment
+
+You need node.js v7.8.0 or higher, we recommend to use [nvm](https://github.com/creationix/nvm) for that. With nvm you can install the latest node.js version with
+
+```
+nvm install node
+```
+
 # Shopify API
 
 You can provide a full Shopify REST API with the api middleware:

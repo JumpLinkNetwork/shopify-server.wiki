@@ -80,7 +80,7 @@ app.listen(process.env.PORT || 8080);
 
 ### `/auth/:appName/callback`
 
-### `/auth/:shopName/token`
+### `/auth/:appName/:shopName/token`
 
 # Shopify App Development
 

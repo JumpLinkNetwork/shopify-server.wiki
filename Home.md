@@ -76,9 +76,11 @@ app.listen(process.env.PORT || 8080);
 ``` 
 ## Routes
 
-### `/redirect/:appName/:shopName`
+### `/auth/:appName/:shopName/redirect`
 
-### `/shopify-callback/:appName`
+### `/auth/:appName/shopify-callback`
+
+### `/auth/:shopName/token`
 
 # Shopify App Development
 
